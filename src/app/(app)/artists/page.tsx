@@ -1,0 +1,1 @@
+export default function Page() { return <section className="placeholder-page"><span className="eyebrow">FUI! · EM CONSTRUÇÃO</span><h1>Artistas<span>!</span></h1><p>Seu elenco de noites inesquecíveis.</p><div className="placeholder-rule"><span>FASE POSTERIOR</span><i /></div></section>; }

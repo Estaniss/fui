@@ -1,0 +1,1 @@
+export default function Page() { return <section className="placeholder-page"><span className="eyebrow">FUI! · EM CONSTRUÇÃO</span><h1>Estatísticas<span>!</span></h1><p>Os números por trás das suas experiências.</p><div className="placeholder-rule"><span>FASE POSTERIOR</span><i /></div></section>; }
