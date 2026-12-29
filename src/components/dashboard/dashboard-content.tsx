@@ -100,7 +100,7 @@ export function DashboardContent() {
           <h1>Que bom ter você <span>de volta.</span></h1>
           <p>Um lugar para guardar tudo o que faz a vida valer o replay.</p>
         </div>
-        <Link className="primary-button dashboard-add-button" href="/shows">
+        <Link className="primary-button dashboard-add-button" href="/experiences/new">
           <span aria-hidden="true">＋</span> Registrar experiência
         </Link>
       </div>
