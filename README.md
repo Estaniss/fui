@@ -39,3 +39,7 @@ A interface `SyncAdapter` começa com `LocalSyncAdapter`. O adaptador `CloudSync
 ## Fase 1
 
 Inclui identidade visual, shell responsivo, tema, tipos de domínio, regras de entitlements, cálculos de domínio, repositório local-first, adaptador de sincronização, compressão de imagens e base de exportação PNG.
+
+## Fase 4
+
+Inclui perfis e gerenciamento de artistas, histórico de shows por artista, links externos e galeria de fotos por experiência. As imagens são comprimidas no navegador e armazenadas como referências inline no IndexedDB, sem serviço externo.
