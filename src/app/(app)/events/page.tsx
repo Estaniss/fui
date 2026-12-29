@@ -1,1 +1,2 @@
-export default function Page() { return <section className="placeholder-page"><span className="eyebrow">FUI! · EM CONSTRUÇÃO</span><h1>Eventos<span>!</span></h1><p>Teatro, cinema, exposições e muito mais.</p><div className="placeholder-rule"><span>FASE POSTERIOR</span><i /></div></section>; }
+import { ExperienceCollection } from '@/components/experiences/experience-collection';
+export default function EventsPage() { return <ExperienceCollection type="event" />; }

@@ -89,6 +89,7 @@ export interface EventExperience {
   startsAt: ISODate;
   endsAt?: ISODate;
   castOrPerformers: string[];
+  ticket?: Ticket;
   cover?: MediaReference;
   gallery: MediaReference[];
   rating?: 1 | 2 | 3 | 4 | 5;
