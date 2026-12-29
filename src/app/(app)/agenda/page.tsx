@@ -1,1 +1,5 @@
-export default function Page() { return <section className="placeholder-page"><span className="eyebrow">FUI! · EM CONSTRUÇÃO</span><h1>Agenda<span>!</span></h1><p>O que vem pela frente.</p><div className="placeholder-rule"><span>FASE POSTERIOR</span><i /></div></section>; }
+import { AgendaView } from '@/components/agenda/agenda-view';
+
+export default function AgendaPage() {
+  return <AgendaView />;
+}

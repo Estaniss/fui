@@ -1,1 +1,5 @@
-export default function Page() { return <section className="placeholder-page"><span className="eyebrow">FUI! · EM CONSTRUÇÃO</span><h1>Metas<span>!</span></h1><p>As experiências que ainda estão na sua lista.</p><div className="placeholder-rule"><span>FASE POSTERIOR</span><i /></div></section>; }
+import { GoalCollection } from '@/components/goals/goal-collection';
+
+export default function GoalsPage() {
+  return <GoalCollection />;
+}

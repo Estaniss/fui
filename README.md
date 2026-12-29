@@ -43,3 +43,8 @@ Inclui identidade visual, shell responsivo, tema, tipos de domínio, regras de e
 ## Fase 4
 
 Inclui perfis e gerenciamento de artistas, histórico de shows por artista, links externos e galeria de fotos por experiência. As imagens são comprimidas no navegador e armazenadas como referências inline no IndexedDB, sem serviço externo.
+
+
+## Fase 5
+
+Inclui gestão local de metas culturais (categoria, data desejada, conclusão e exclusão), agenda cronológica com shows, eventos e metas datadas, além de filtros para experiências próximas e anteriores. Os dados continuam no repositório local-first (IndexedDB, com fallback em memória).
