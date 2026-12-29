@@ -48,3 +48,7 @@ Inclui perfis e gerenciamento de artistas, histórico de shows por artista, link
 ## Fase 5
 
 Inclui gestão local de metas culturais (categoria, data desejada, conclusão e exclusão), agenda cronológica com shows, eventos e metas datadas, além de filtros para experiências próximas e anteriores. Os dados continuam no repositório local-first (IndexedDB, com fallback em memória).
+
+## Fase 6
+
+Inclui estatísticas anuais calculadas a partir dos registros locais: experiências por mês, avaliações, ingressos e valores informados, artistas, gêneros, cidades e metas concluídas. A rota `/retrospective/[year]` apresenta uma retrospectiva anual e permite exportar uma arte PNG para compartilhar. Nenhum dado é enviado para serviços externos.

@@ -1,4 +1,20 @@
-export default async function RetrospectivePage({ params }: { params: Promise<{ year: string }> }) {
-  const { year } = await params;
-  return <section className="placeholder-page"><span className="eyebrow">FUI! · MEMÓRIAS EM NÚMEROS</span><h1>Retrospectiva <span>{year}</span></h1><p>Uma forma especial de revisitar tudo o que você viveu.</p><div className="placeholder-rule"><span>DISPONÍVEL APÓS A FASE 7</span><i /></div></section>;
+import { notFound } from "next/navigation";
+import { AnnualRetrospective } from "@/components/stats/annual-retrospective";
+
+type PageProps = { params: Promise<{ year: string }> };
+
+export default async function RetrospectivePage({ params }: PageProps) {
+  const { year: rawYear } = await params;
+  const year = Number(rawYear);
+
+  if (
+    !/^\d{4}$/.test(rawYear) ||
+    !Number.isInteger(year) ||
+    year < 1900 ||
+    year > 2200
+  ) {
+    notFound();
+  }
+
+  return <AnnualRetrospective year={year} />;
 }
