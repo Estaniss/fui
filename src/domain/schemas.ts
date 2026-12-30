@@ -118,6 +118,12 @@ export interface RetrospectiveConfig {
   showMonthlyChart: boolean;
   showAverageRating: boolean;
   showFavoriteGenre: boolean;
+  showSpending?: boolean;
+  showArtists?: boolean;
+  showCities?: boolean;
+  showGoals?: boolean;
+  title?: string;
+  intro?: string;
   updatedAt: ISODate;
 }
 

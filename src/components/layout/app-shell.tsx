@@ -1,7 +1,6 @@
 'use client';
 
 import type { ReactNode } from 'react';
-
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FuiLogo } from '@/components/brand/fui-logo';
@@ -15,6 +14,7 @@ const navigation = [
   { href: '/events', label: 'Eventos', icon: '✳' },
   { href: '/goals', label: 'Metas', icon: '◎' },
   { href: '/agenda', label: 'Agenda', icon: '▦' },
+  { href: '/settings', label: 'Configurações', icon: '⚙' },
 ];
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -35,15 +35,16 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="topbar">
           <div className="mobile-brand"><FuiLogo compact /></div>
           <div className="topbar-context"><span className="eyebrow">SUA HISTÓRIA EM EXPERIÊNCIAS</span><span className="topbar-title">Colecione o que faz você vibrar.</span></div>
-          <div className="topbar-actions"><ThemeToggle /><button type="button" className="avatar-button" aria-label="Perfil">T</button></div>
+          <div className="topbar-actions"><ThemeToggle /><Link href="/settings" className="avatar-button" aria-label="Configurações">T</Link></div>
         </header>
         <main className="page-content">{children}</main>
       </div>
       <nav className="bottom-nav" aria-label="Navegação mobile">
-        {navigation.map((item) => {
+        {navigation.slice(0, 5).map((item) => {
           const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
           return <Link key={item.href} href={item.href} className={`bottom-nav-link ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}><span aria-hidden="true">{item.icon}</span><small>{item.label}</small></Link>;
         })}
+        <Link href="/settings" className={`bottom-nav-link ${pathname.startsWith('/settings') ? 'active' : ''}`} aria-current={pathname.startsWith('/settings') ? 'page' : undefined}><span aria-hidden="true">⚙</span><small>Mais</small></Link>
       </nav>
     </div>
   );
