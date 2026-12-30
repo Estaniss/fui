@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BACKUP_COLLECTIONS, createBackup, countBackupRecords, parseBackup, BackupValidationError } from '@/domain/backup';
+import {
+  BACKUP_COLLECTIONS,
+  createBackup,
+  countBackupRecords,
+  parseBackup,
+  BackupValidationError,
+} from '../src/domain/backup';
 
 function emptyCollections() {
   return Object.fromEntries(BACKUP_COLLECTIONS.map((name) => [name, []])) as never;
