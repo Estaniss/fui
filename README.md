@@ -36,19 +36,10 @@ As telas dependem do contrato `FuiRepository`, não diretamente do IndexedDB. `I
 
 A interface `SyncAdapter` começa com `LocalSyncAdapter`. O adaptador `CloudSyncAdapter` é somente uma fronteira arquitetural e falha explicitamente até que autenticação e backend sejam implementados.
 
-## Fase 1
+## Fases 1 a 6
 
-Inclui identidade visual, shell responsivo, tema, tipos de domínio, regras de entitlements, cálculos de domínio, repositório local-first, adaptador de sincronização, compressão de imagens e base de exportação PNG.
+Incluem identidade visual e shell, domínio e armazenamento local-first, cadastro de experiências e artistas, galerias, eventos, metas, agenda, estatísticas anuais e retrospectiva compartilhável.
 
-## Fase 4
+## Fase 7
 
-Inclui perfis e gerenciamento de artistas, histórico de shows por artista, links externos e galeria de fotos por experiência. As imagens são comprimidas no navegador e armazenadas como referências inline no IndexedDB, sem serviço externo.
-
-
-## Fase 5
-
-Inclui gestão local de metas culturais (categoria, data desejada, conclusão e exclusão), agenda cronológica com shows, eventos e metas datadas, além de filtros para experiências próximas e anteriores. Os dados continuam no repositório local-first (IndexedDB, com fallback em memória).
-
-## Fase 6
-
-Inclui estatísticas anuais calculadas a partir dos registros locais: experiências por mês, avaliações, ingressos e valores informados, artistas, gêneros, cidades e metas concluídas. A rota `/retrospective/[year]` apresenta uma retrospectiva anual e permite exportar uma arte PNG para compartilhar. Nenhum dado é enviado para serviços externos.
+Inclui exportação e restauração de backup JSON versionado, validação antes da importação, modos de mesclagem e substituição, configurações locais da retrospectiva e a base central de permissões gratuitas/Premium. Os backups incluem referências de mídia inline e são processados no navegador, sem envio a servidor. A integração de assinatura/pagamento não está ativa; o plano permanece gratuito até existir validação real de entitlement.
