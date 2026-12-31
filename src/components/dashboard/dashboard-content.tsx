@@ -68,11 +68,17 @@ export function DashboardContent() {
   const [data, setData] = useState<DashboardData>(EMPTY_DATA);
   const [loading, setLoading] = useState(true);
   const [storageWarning, setStorageWarning] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let active = true;
 
     async function loadDashboard() {
+      setLoading(true);
+      setLoadError(false);
+      setStorageWarning(false);
+
       try {
         const [shows, events, artists, goals] = await Promise.all([
           fuiRepository.getAll("shows"),
@@ -92,9 +98,13 @@ export function DashboardContent() {
 
         setStorageWarning(fuiRepository.isUsingMemoryFallback);
       } catch {
-        if (active) setStorageWarning(true);
+        if (!active) return;
+
+        setLoadError(true);
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     }
 
@@ -103,7 +113,7 @@ export function DashboardContent() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retryCount]);
 
   const timeline = useMemo(() => {
     return [
@@ -138,6 +148,10 @@ export function DashboardContent() {
     (item) => new Date(item.startsAt).getFullYear() === thisYear,
   ).length;
 
+  function retryDashboard() {
+    setRetryCount((current) => current + 1);
+  }
+
   return (
     <section className="dashboard-page">
       <div className="dashboard-welcome">
@@ -158,11 +172,28 @@ export function DashboardContent() {
         </Link>
       </div>
 
-      {storageWarning && (
+      {storageWarning && !loadError && (
         <p className="dashboard-storage-warning" role="status">
           Não foi possível acessar o armazenamento persistente. Os dados desta
           sessão podem não ficar salvos após fechar o navegador.
         </p>
+      )}
+
+      {loadError && (
+        <div className="dashboard-storage-warning" role="alert">
+          <p>
+            Não foi possível carregar os dados do seu dashboard. Suas
+            experiências podem continuar armazenadas no navegador.
+          </p>
+
+          <button
+            className="primary-button"
+            type="button"
+            onClick={retryDashboard}
+          >
+            Tentar novamente
+          </button>
+        </div>
       )}
 
       <div className="dashboard-stats" aria-label="Resumo da coleção">
@@ -171,7 +202,7 @@ export function DashboardContent() {
             ▣
           </span>
           <span className="dashboard-stat-label">EXPERIÊNCIAS NA COLEÇÃO</span>
-          <strong>{loading ? "—" : totalExperiences}</strong>
+          <strong>{loading || loadError ? "—" : totalExperiences}</strong>
           <span className="dashboard-stat-foot">
             Shows, festivais e cultura
           </span>
@@ -182,7 +213,7 @@ export function DashboardContent() {
             ◉
           </span>
           <span className="dashboard-stat-label">ARTISTAS CONHECIDOS</span>
-          <strong>{loading ? "—" : data.artistCount}</strong>
+          <strong>{loading || loadError ? "—" : data.artistCount}</strong>
           <span className="dashboard-stat-foot">No seu repertório</span>
         </article>
 
@@ -191,7 +222,7 @@ export function DashboardContent() {
             ✳
           </span>
           <span className="dashboard-stat-label">NESTE ANO</span>
-          <strong>{loading ? "—" : yearCount}</strong>
+          <strong>{loading || loadError ? "—" : yearCount}</strong>
           <span className="dashboard-stat-foot">
             Experiências em {thisYear}
           </span>
@@ -202,12 +233,12 @@ export function DashboardContent() {
             ◎
           </span>
           <span className="dashboard-stat-label">PLANOS NA LISTA</span>
-          <strong>{loading ? "—" : data.goalCount}</strong>
+          <strong>{loading || loadError ? "—" : data.goalCount}</strong>
           <span className="dashboard-stat-foot">Vontades para realizar</span>
         </article>
       </div>
 
-      {!loading && featuredMemory && (
+      {!loading && !loadError && featuredMemory && (
         <section className="dashboard-featured-memory">
           <div className="dashboard-memory-image">
             {featuredMemory.coverUrl ? (
@@ -289,12 +320,18 @@ export function DashboardContent() {
           {loading ? (
             <div
               className="dashboard-list-placeholder"
+              role="status"
               aria-label="Carregando agenda"
+              aria-busy="true"
             >
               <i />
               <i />
               <i />
             </div>
+          ) : loadError ? (
+            <p className="dashboard-empty-inline" role="status">
+              A agenda ficará disponível quando os dados forem carregados.
+            </p>
           ) : upcoming.length ? (
             <div className="dashboard-timeline">
               {upcoming.map((item) => (
@@ -360,12 +397,18 @@ export function DashboardContent() {
           {loading ? (
             <div
               className="dashboard-list-placeholder"
+              role="status"
               aria-label="Carregando coleção"
+              aria-busy="true"
             >
               <i />
               <i />
               <i />
             </div>
+          ) : loadError ? (
+            <p className="dashboard-empty-inline" role="status">
+              A coleção ficará disponível quando os dados forem carregados.
+            </p>
           ) : recent.length ? (
             <div className="dashboard-timeline">
               {recent.map((item) => (
